@@ -1,0 +1,7 @@
+{
+  "name": "mobile3",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

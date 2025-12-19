@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tutoriales"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Agregar Nuevo Tutorial</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form #tutorialForm="ngForm" (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="stacked">Título *</ion-label>
+      <ion-input 
+        [(ngModel)]="tutorial.titulo" 
+        name="titulo" 
+        required
+        placeholder="Ingresa el título del tutorial">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Descripción *</ion-label>
+      <ion-input 
+        [(ngModel)]="tutorial.descripcion" 
+        name="descripcion" 
+        required
+        placeholder="Breve descripción del tutorial">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">URL de Imagen</ion-label>
+      <ion-input
+        [(ngModel)]="tutorial.urlImagen"
+        name="urlImagen"
+        placeholder="https://ejemplo.com/imagen.jpg">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Cuerpo *</ion-label>
+      <ion-textarea
+        [(ngModel)]="tutorial.cuerpo"
+        name="cuerpo"
+        required
+        rows="6"
+        placeholder="Contenido del tutorial...">
+      </ion-textarea>
+    </ion-item>
+
+    <div class="ion-padding">
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        [disabled]="!tutorialForm.form.valid"
+        color="primary">
+        Guardar Tutorial
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        (click)="onCancel()"
+        fill="outline"
+        color="medium"
+        class="ion-margin-top">
+        Cancelar
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

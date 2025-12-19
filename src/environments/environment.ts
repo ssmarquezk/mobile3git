@@ -3,7 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  baseUrl: 'https://graceful-ericka-organizacion1-6f5b03ef.koyeb.app/api',
+  tutoriales: 'tutoriales',
+  usuarios: 'usuarios'
 };
 
 /*

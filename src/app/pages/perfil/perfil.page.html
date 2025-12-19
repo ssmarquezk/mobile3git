@@ -1,0 +1,99 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Perfil de Usuario</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <div *ngIf="!isLoading && usuario" class="perfil-container">
+    <div class="perfil-header">
+      <ion-avatar class="perfil-avatar">
+        <ion-icon name="person-circle" size="large"></ion-icon>
+      </ion-avatar>
+    </div>
+
+    <ion-list>
+      <ion-item>
+        <ion-label>
+          <h2>Nombre</h2>
+          <p>{{ usuario.nombre || usuario.nombreUsuario || 'No disponible' }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h2>Email</h2>
+          <p>{{ usuario.email || usuario.correo || 'No disponible' }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h2>ID de Usuario</h2>
+          <p>{{ usuario.id || 'No disponible' }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <div class="perfil-actions">
+      <ion-button expand="block" fill="outline" (click)="logout()">
+        Cerrar Sesión
+      </ion-button>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !usuario" class="no-user-container">
+    <p>No hay información de usuario disponible</p>
+    <ion-button routerLink="/login" expand="block">Iniciar Sesión</ion-button>
+  </div>
+</ion-content>
+
+<style>
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  .perfil-container {
+    padding: 20px;
+  }
+
+  .perfil-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .perfil-avatar {
+    width: 120px;
+    height: 120px;
+    font-size: 60px;
+  }
+
+  ion-list {
+    margin-bottom: 20px;
+  }
+
+  .perfil-actions {
+    margin-top: 30px;
+  }
+
+  .no-user-container {
+    padding: 20px;
+    text-align: center;
+  }
+</style>

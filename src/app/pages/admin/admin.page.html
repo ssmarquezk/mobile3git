@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Panel de Administración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Panel de Administración</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  @if (isLoading) {
+    <ion-spinner name="crescent" class="spinner-center"></ion-spinner>
+  }
+
+  @if (error) {
+    <div class="error-message">
+      {{ error }}
+      <ion-button (click)="cargarTutoriales()" color="primary">Reintentar</ion-button>
+    </div>
+  }
+
+  <ion-list>
+    @for (tutorial of tutoriales; track tutorial.id) {
+      <ion-item button="true" (click)="verDetalle(tutorial)">
+        <ion-label>
+          <h2>{{ tutorial.titulo || tutorial.nombre || tutorial.id }}</h2>
+          <p>{{ tutorial.descripcion || "Sin descripción" }}</p>
+        </ion-label>
+        <ion-button
+          slot="end"
+          fill="clear"
+          color="danger"
+          (click)="$event.stopPropagation(); eliminarTutorial(+tutorial.id)">
+          <ion-icon name="trash" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-item>
+    }
+  </ion-list>
+
+  @if (!isLoading && tutoriales.length === 0) {
+    <div class="empty-state">
+      <p>No hay tutoriales para administrar</p>
+    </div>
+  }
+</ion-content>

@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Tutoriales</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/agregar-tutorial">
+        <ion-icon name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Tutoriales</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  @if (isLoading) {
+    <ion-spinner name="crescent" class="spinner-center"></ion-spinner>
+  }
+
+  @if (error) {
+    <div class="error-message">
+      {{ error }}
+      <ion-button (click)="cargarTutoriales()" color="primary">Reintentar</ion-button>
+    </div>
+  }
+
+  <ion-list>
+    @for (tutorial of tutoriales; track tutorial.id) {
+      <ion-card (click)="irADetalles(tutorial)" button="true">
+        <ion-img alt="Imagen del tutorial" src="{{ tutorial.urlImagen || 'assets/img/placeholder.png' }}" />
+        <ion-card-header>
+          <ion-card-title>{{ tutorial.titulo || tutorial.nombre || tutorial.id }}</ion-card-title>
+          <ion-card-subtitle>por: {{ tutorial.nombreUsuario || 'Sin descripción' }}</ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          {{ tutorial.descripcion || 'Sin descripción' }}
+        </ion-card-content>
+      </ion-card>
+    }
+  </ion-list>
+</ion-content>

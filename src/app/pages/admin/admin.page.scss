@@ -1,0 +1,24 @@
+.spinner-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding: 20px;
+}
+
+.error-message {
+  padding: 20px;
+  text-align: center;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: #666;
+}
+
+ion-item-option {
+  display: flex;
+  align-items: center;
+}
